@@ -1,61 +1,52 @@
-// 1. Data: an array of objects
+"use strict";
+// Product[] means "a list of products"
 const products = [
-  { id: 1, name: "Notebook", price: 120, category: "Stationery" },
-  { id: 2, name: "Backpack", price: 899, category: "Bags" },
-  { id: 3, name: "Water Bottle", price: 350, category: "Home" },
-  { id: 4, name: "Desk Lamp", price: 749, category: "Home" },
-  { id: 5, name: "Headphones", price: 1499, category: "Electronics" },
-  { id: 6, name: "Pen Set", price: 90, category: "Stationery" },
+    { id: 1, name: "Wireless Mouse", price: 599, category: "Electronics" },
+    { id: 2, name: "Notebook", price: 120, category: "Stationery" },
+    { id: 3, name: "Water Bottle", price: 349, category: "Home" },
 ];
-
-// 2. State: a value that changes while the app runs
+// Finds an element by id, and complains clearly if it's missing
+function getElement(id) {
+    const element = document.getElementById(id);
+    if (!element) {
+        throw new Error(`No element with id="${id}" in index.html`);
+    }
+    return element;
+}
+const searchInput = getElement("search");
+const cartLabel = getElement("cart-count");
+const productGrid = getElement("product-grid");
+const noResults = getElement("no-results");
 let cartCount = 0;
-
-// 3. Grab elements from the page
-const grid = document.getElementById("product-grid");
-const searchInput = document.getElementById("search");
-const cartCountEl = document.getElementById("cart-count");
-const noResults = document.getElementById("no-results");
-
-// 4. Build one product card
-function createCard(product) {
-  const card = document.createElement("article");
-
-  const title = document.createElement("h3");
-  title.textContent = product.name;
-
-  const price = document.createElement("p");
-  price.textContent = `Price: ${product.price}`;
-
-  const button = document.createElement("button");
-  button.textContent = "Add to cart";
-  button.addEventListener("click", () => addToCart(product));
-
-  card.append(title, price, button);
-  return card;
+// void means "this function returns nothing"
+function renderProducts(items) {
+    productGrid.innerHTML = ""; // clear the old cards
+    noResults.hidden = items.length > 0;
+    if (items.length === 0) {
+        productGrid.textContent = "No products found.";
+        return;
+    }
+    for (const product of items) {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        const title = document.createElement("h2");
+        title.textContent = product.name;
+        const details = document.createElement("p");
+        details.textContent = `₹${product.price} · ${product.category}`;
+        const button = document.createElement("button");
+        button.textContent = "Add to cart";
+        button.addEventListener("click", () => {
+            cartCount++;
+            cartLabel.textContent = String(cartCount);
+        });
+        card.append(title, details, button);
+        productGrid.append(card);
+    }
 }
-
-// 5. Draw a list of products on the page
-function renderProducts(list) {
-  grid.replaceChildren(...list.map(createCard));
-  noResults.hidden = list.length > 0;
-}
-
-// 6. Cart behaviour
-function addToCart(product) {
-  cartCount += 1;
-  cartCountEl.textContent = `Cart: ${cartCount}`;
-  console.log("Added:", product.name);
-}
-
-// 7. Search behaviour
+// Runs every time you type in the search box
 searchInput.addEventListener("input", () => {
-  const term = searchInput.value.trim().toLowerCase();
-  const filtered = products.filter((p) =>
-    p.name.toLowerCase().includes(term)
-  );
-  renderProducts(filtered);
+    const term = searchInput.value.trim().toLowerCase();
+    const matches = products.filter((p) => p.name.toLowerCase().includes(term));
+    renderProducts(matches);
 });
-
-// 8. First draw when the page loads
-renderProducts(products);
+renderProducts(products); // show everything at the start
