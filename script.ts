@@ -4,13 +4,14 @@ interface Product {
   name: string;
   price: number;
   category: string;
+  inStock: boolean;
 }
 
 // Product[] means "a list of products"
 const products: Product[] = [
-  { id: 1, name: "Wireless Mouse", price: 599, category: "Electronics" },
-  { id: 2, name: "Notebook", price: 120, category: "Stationery" },
-  { id: 3, name: "Water Bottle", price: 349, category: "Home" },
+  { id: 1, name: "Wireless Mouse", price: 599, category: "Electronics", inStock: true},
+  { id: 2, name: "Notebook", price: 120, category: "Stationery", inStock: true },
+  { id: 3, name: "Water Bottle", price: 349, category: "Home", inStock: false },
 ];
 
 // Finds an element by id, and complains clearly if it's missing
@@ -50,14 +51,21 @@ function renderProducts(items: Product[]): void {
     details.textContent = `₹${product.price} · ${product.category}`;
 
     const button = document.createElement("button");
+    if (!product.inStock) {
+      button.disabled = true;
+      button.textContent = "Out of stock";
+    }
+    else
+    {
     button.textContent = "Add to cart";
     button.addEventListener("click", () => {
       cartCount++;
       cartLabel.textContent = String(cartCount);
     });
-
+  }
     card.append(title, details, button);
     productGrid.append(card);
+  
   }
 }
 

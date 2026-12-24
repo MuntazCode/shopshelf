@@ -133,3 +133,10 @@ footer {
     gap: 0.5rem;
   }
 }
+
+/* Buttons that are disabled */
+.product-card button:disabled {
+  background-color: #ccc;
+  color: #555;
+  cursor: not-allowed;
+}
