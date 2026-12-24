@@ -2,15 +2,8 @@
 <html lang="en">
 <head>
     <link rel="stylesheet" href="style.css">
-<div class="product-grid">
-  <article>
-    <h3>Notebook</h3>
-    <p>Price: 120</p>
-    <button>Add to cart</button>
-  </article>
+    <script src="script.js" defer></script>
 
-  <!-- your other articles, including the one you added, go here -->
-</div>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ShopShelf</title>
@@ -21,6 +14,7 @@
     <nav>
       <a href="#products">Products</a>
       <a href="#about">About</a>
+      <span id="cart-count" aria-live="polite">Cart: 0</span>
     </nav>
   </header>
 
@@ -31,22 +25,13 @@
       <label for="search">Search products</label>
       <input id="search" type="search" placeholder="Type a product name">
 
-      <article>
-        <h3>Notebook</h3>
-        <p>Price: 120</p>
-        <button>Add to cart</button>
-      </article>
-
-      <article>
-        <h3>Backpack</h3>
-        <p>Price: 899</p>
-        <button>Add to cart</button>
-      </article>
+      <div class="product-grid" id="product-grid"></div>
+      <p id="no-results" hidden>No products found.</p>
     </section>
 
     <section id="about">
       <h2>About</h2>
-      <p>A small demo store built to learn front-end development.</p>
+      <p>A small demo store.</p>
     </section>
   </main>
 
